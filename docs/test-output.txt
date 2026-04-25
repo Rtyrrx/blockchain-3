@@ -1,0 +1,44 @@
+﻿
+> blockchain3@1.0.0 test
+> hardhat test
+
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+
+  GameItems
+    √ returns the ERC-1155 metadata template URI (902ms)
+    √ lets the owner mint fungible resources (46ms)
+    √ rejects minting from a non-owner (44ms)
+    √ supports owner batch minting (40ms)
+    √ supports safeTransferFrom to an EOA
+    √ supports safeBatchTransferFrom to a receiver contract
+    √ reverts when transferring to a contract that does not implement ERC1155Receiver (41ms)
+    √ crafts a Legendary Sword by burning Gold and Iron (82ms)
+    √ crafts a Dragon Shield by burning Wood and Iron
+    √ reverts crafting when the resource balance is too low (57ms)
+
+  Price feed integration
+    √ reads the latest ETH/USD price and scales it to 18 decimals (46ms)
+    √ returns the raw price and feed decimals (48ms)
+    √ reverts when the price is stale (49ms)
+    √ accepts ETH deposits and tracks balances (56ms)
+    √ quotes the USD value using the Chainlink price (41ms)
+    √ allows withdrawals when the ETH price is above the threshold (100ms)
+    √ blocks withdrawals when the price falls below the threshold (46ms)
+    √ rejects over-withdrawals (55ms)
+    √ supports multiple deposits from the same user (39ms)
+
+  Vault
+    √ mints equal shares on the first deposit (45ms)
+    √ supports mint by pulling the needed assets (48ms)
+    √ withdraw burns the right number of shares (46ms)
+    √ redeem returns the matching amount of assets (58ms)
+    √ harvest increases total assets without minting new shares
+    √ convertToShares rounds down after yield accrues (53ms)
+    √ new depositors receive fewer shares when the share price is higher (54ms)
+    √ convertToAssets rounds down correctly for partial shares
+    √ previewWithdraw asks for fewer shares when the share price has increased
+
+
+  28 passing (2s)
+

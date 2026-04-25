@@ -1,0 +1,30 @@
+# All transfer events
+{
+  transferSingleEvents(first: 20, orderBy: timestamp, orderDirection: desc) {
+    id
+    from
+    to
+    tokenId
+    amount
+    timestamp
+  }
+}
+
+# Crafts by a specific user
+{
+  craftEvents(where: { player: "0x1234567890abcdef1234567890abcdef12345678" }) {
+    id
+    itemId
+    timestamp
+    txHash
+  }
+}
+
+# Current balances for one player
+{
+  tokenBalances(where: { user: "0x1234567890abcdef1234567890abcdef12345678" }) {
+    tokenId
+    amount
+    updatedAtBlock
+  }
+}

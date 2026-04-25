@@ -1,0 +1,9 @@
+# ERC-1155 vs Separate ERC-20 + ERC-721
+
+ERC-1155 is a strong fit for game inventory systems because one contract can represent both stackable resources and unique equipment. In this assignment, Gold, Wood, and Iron behave like fungible balances, while crafted items such as a Legendary Sword and Dragon Shield are represented as distinct item IDs. Using one contract means one approval model, one transfer interface, one metadata pattern, and batch mint/transfer support out of the box.
+
+The main gas advantage comes from batching. If a game wants to mint 100 Gold, 200 Wood, and 300 Iron to a player, an ERC-1155 `mintBatch()` call can update all balances in one transaction. With separate ERC-20 contracts, that would usually require three contract calls, three event emissions, and three sets of storage updates. Likewise, moving several inventory items between players is cheaper with `safeBatchTransferFrom()` than with multiple ERC-20 or ERC-721 transfers.
+
+The design tradeoff is that ERC-1155 is more specialized. Wallets, block explorers, and DeFi tooling generally have the strongest native support for ERC-20 and ERC-721 because those standards are simpler and more common. If the assets need deep DeFi integration, dedicated ERC-20 tokens may be easier to reuse. If every collectible is meant to have rich per-token identity and marketplace compatibility, ERC-721 is often the more recognizable choice.
+
+For games, however, ERC-1155 is usually the better engineering tradeoff. It reduces contract sprawl, lowers deployment cost, simplifies crafting and inventory logic, and keeps user flows efficient. The downside is mostly ecosystem familiarity, not capability. For a mixed asset system with resources plus items, a single ERC-1155 contract is usually cheaper and cleaner than managing several ERC-20 contracts alongside one or more ERC-721 collections.
